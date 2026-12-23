@@ -1,0 +1,31 @@
+plugins {
+  id "com.android.application"
+  id "org.jetbrains.kotlin.android"
+}
+
+android {
+  namespace "com.autosphere.triplogger"
+  compileSdk 37
+
+  defaultConfig {
+    // Separate app id: installs next to AutoSphere and never ships with it.
+    applicationId "com.autosphere.triplogger"
+    minSdk 29          // Android 10: first version with the ACTIVITY_RECOGNITION permission
+    targetSdk 36
+    versionCode 1
+    versionName "spike-0.1"
+  }
+
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+  kotlinOptions { jvmTarget = "17" }
+
+}
+
+dependencies {
+  implementation "com.google.android.gms:play-services-location:21.3.0"
+  implementation "androidx.core:core-ktx:1.16.0"
+  testImplementation "junit:junit:4.13.2"
+}

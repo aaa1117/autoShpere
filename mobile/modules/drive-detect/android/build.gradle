@@ -1,0 +1,24 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.autosphere.drivedetect'
+version = '0.1.0'
+
+android {
+  namespace "com.autosphere.drivedetect"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+  lintOptions {
+    abortOnError false
+  }
+}
+
+dependencies {
+  // Needed to detect whether Google Play Services exist (absent on many Huawei phones).
+  // Activity Recognition + Fused Location (Stage 9) also come from Play Services.
+  implementation "com.google.android.gms:play-services-base:18.5.0"
+}
